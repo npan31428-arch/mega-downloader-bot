@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mega-downloader-bot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: MAX_DOWNLOAD_MB
+        value: "1800"
